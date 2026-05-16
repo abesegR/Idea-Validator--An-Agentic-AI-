@@ -24,6 +24,34 @@ def ask_Ollama(prompt):
     except requests.exceptions.ConnectionError:
         print("Ollama is not running.")
 
+def summarise_news(topic):
+    print(f"Searching news for: {topic}")
+    articles =  search_news(topic)
 
-news = search_news("Thalapathy Vijay")
-print(news);
+    news_text = ""
+
+    for article in articles:
+        news_text += f"Title: {article['title']}\n"
+        news_text += f"Summary: {article['body']}\n"
+        news_text += f"URL: {article['url']}\n" 
+        news_text += "---\n"
+
+
+    print("Summarising with AI...")
+    prompt = f"""
+    Imagine yourself has the best news analyst. Below are recent news articles about "{topic}".
+    Read them and write a clean summary covering:
+    1. What is happening
+    2. Key points
+    3. Why it matters
+
+    Articles:
+    {news_text}
+    """
+
+    summary = ask_Ollama(prompt)
+
+    return summary;
+
+result = summarise_news("Thalapathy Vijay Politics")
+print(result)
