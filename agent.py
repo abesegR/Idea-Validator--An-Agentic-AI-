@@ -53,5 +53,20 @@ def summarise_news(topic):
 
     return summary;
 
-result = summarise_news("Thalapathy Vijay Politics")
-print(result)
+
+
+def save_report(topic,summary):
+    file_name = f"{topic.replace(' ' , '-')}_news.md"
+    with open(file_name,"w") as f:
+        f.write(f"News Summary : {topic}\n\n")
+        f.write(summary)
+    print(f"Saved report to {file_name}")
+
+def main():
+    topic = input("Enter a topic: ")
+    summary = summarise_news(topic)
+    print("----SUMMARY----")
+    print(summary)
+    save_report(topic,summary);
+
+main()
